@@ -1,0 +1,135 @@
+const searchDialog = document.querySelector(".search-dialog");
+const searchInput = document.querySelector("#portfolio-search");
+const searchResults = document.querySelector(".search-results");
+const searchStatus = document.querySelector(".search-status");
+const openSearch = document.querySelector("[data-open-search]");
+const searchEntries = Array.from(document.querySelectorAll("[data-search]"), (target) => ({
+  target,
+  label: target.dataset.search,
+  terms: (target.dataset.search + " " + (target.dataset.keywords || "")).toLocaleLowerCase("id")
+}));
+
+function renderSearch() {
+  const terms = searchInput.value.trim().toLocaleLowerCase("id").split(/\s+/);
+  const matches = searchEntries.filter((entry) => terms.every((term) => entry.terms.includes(term)));
+  const results = document.createDocumentFragment();
+
+  for (const { target, label } of matches) {
+    const row = document.createElement("li");
+    const link = document.createElement("a");
+    const arrow = document.createElement("span");
+    arrow.textContent = "↘";
+    arrow.setAttribute("aria-hidden", "true");
+    link.href = "#" + target.id;
+    link.append(label, arrow);
+    link.addEventListener("click", () => {
+      searchDialog.close();
+      target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+    });
+    row.append(link);
+    results.append(row);
+  }
+
+  searchResults.replaceChildren(results);
+  searchStatus.textContent = matches.length ? matches.length + " hasil" : "Tidak ada hasil. Coba nama proyek atau keahlian.";
+}
+
+function showSearch() {
+  if (searchDialog.open) {
+    searchInput.focus();
+    return;
+  }
+  searchInput.value = "";
+  renderSearch();
+  searchDialog.showModal();
+  searchInput.focus();
+}
+
+if (typeof searchDialog.showModal === "function") {
+  openSearch.hidden = false;
+  openSearch.addEventListener("click", showSearch);
+  searchInput.addEventListener("input", renderSearch);
+  document.addEventListener("keydown", (event) => {
+    if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      showSearch();
+    }
+  });
+  searchDialog.addEventListener("keydown", (event) => {
+    const links = Array.from(searchResults.querySelectorAll("a"));
+    const focused = links.indexOf(document.activeElement);
+    if (event.key === "Enter" && document.activeElement === searchInput && links.length) {
+      event.preventDefault();
+      links[0].click();
+      return;
+    }
+    if (!links.length || !["ArrowUp", "ArrowDown"].includes(event.key)) return;
+    event.preventDefault();
+    if (event.key === "ArrowDown") {
+      (links[focused + 1] || searchInput).focus();
+    } else {
+      (focused === -1 ? links.at(-1) : links[focused - 1] || searchInput).focus();
+    }
+  });
+}
+
+const timelineToggle = document.querySelector("[data-toggle-timeline]");
+const timelineItems = Array.from(document.querySelectorAll(".timeline details"));
+
+function updateTimelineButton() {
+  const fullyOpen = timelineItems.every((item) => item.open);
+  timelineToggle.firstChild.nodeValue = fullyOpen ? "Tutup semua " : "Buka semua ";
+  timelineToggle.lastElementChild.textContent = fullyOpen ? "−" : "+";
+}
+
+timelineToggle.hidden = false;
+timelineToggle.addEventListener("click", () => {
+  const fullyOpen = timelineItems.every((item) => item.open);
+  timelineItems.forEach((item) => { item.open = !fullyOpen; });
+  updateTimelineButton();
+});
+timelineItems.forEach((item) => item.addEventListener("toggle", updateTimelineButton));
+
+const copyButton = document.querySelector("[data-copy-email]");
+const copyStatus = document.querySelector("[data-copy-status]");
+if (navigator.clipboard?.writeText) {
+  copyButton.hidden = false;
+  copyButton.addEventListener("click", async () => {
+    try {
+      const email = document.querySelector("#email-link").getAttribute("href").slice("mailto:".length);
+      await navigator.clipboard.writeText(email);
+      copyButton.textContent = "Email tersalin";
+      copyStatus.textContent = "Alamat email berhasil disalin.";
+    } catch {
+      copyButton.textContent = "Coba salin lagi";
+      copyStatus.textContent = "Alamat email belum bisa disalin. Gunakan tautan Kirim email.";
+    }
+  });
+}
+
+const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
+const navSections = navLinks.map((link) => document.getElementById(link.hash.slice(1)));
+function highlightSection() {
+  const boundary = document.querySelector(".site-header").offsetHeight + 40;
+  const atBottom = Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight;
+  const current = atBottom ? navSections.length - 1 : navSections.findLastIndex(
+    (section) => section.getBoundingClientRect().top <= boundary
+  );
+  navLinks.forEach((link, index) => {
+    if (current === index) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
+}
+
+let scrollFrame = 0;
+window.addEventListener("scroll", () => {
+  if (scrollFrame) return;
+  scrollFrame = requestAnimationFrame(() => {
+    highlightSection();
+    scrollFrame = 0;
+  });
+}, { passive: true });
+window.addEventListener("resize", highlightSection);
+highlightSection();
+
