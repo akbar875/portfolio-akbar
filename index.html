@@ -3,18 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portofolio Akbar Fitri Andhika. Jelajahi proyek aplikasi web, game, pengalaman, dan keahlian.">
-  <meta name="theme-color" content="#efece5">
-  <title>Akbar Fitri Andhika — Web Developer</title>
+  <meta name="description" content="Portofolio Akbar Fitri Andhika. Lihat proyek aplikasi web, game, pengalaman, dan keahlian.">
+  <meta name="theme-color" content="#f4f3eb">
+  <title>Akbar Fitri Andhika | Web Developer</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=arcade">
-  <script src="./portfolio.js?v=arcade" defer></script>
+  <script>
+    let initialTheme;
+    try { initialTheme = localStorage.getItem("portfolio-theme"); } catch {}
+    document.documentElement.dataset.theme = initialTheme === "light" || initialTheme === "dark"
+      ? initialTheme : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  </script>
+  <link rel="stylesheet" href="./styles.css?v=detail">
+  <script src="./portfolio.js?v=detail" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Lewati ke konten</a>
   <header class="site-header">
     <nav class="shell nav" aria-label="Navigasi utama">
-      <a class="brand" href="#beranda" aria-label="Akbar Fitri Andhika, Beranda">AKBAR<span>.</span></a>
+      <a class="brand" href="#beranda" aria-label="Akbar Fitri Andhika, Beranda"><span class="brand-letters" aria-hidden="true"><span>A</span><span>k</span><span>b</span><span>a</span><span>r</span></span></a>
       <ul class="nav-links">
         <li><a href="#tentang">Profil</a></li>
         <li><a href="#pengalaman">Pengalaman</a></li>
@@ -22,46 +28,43 @@
         <li><a href="#game">Game</a></li>
         <li><a href="#kontak">Kontak</a></li>
       </ul>
-      <button class="button search-trigger" type="button" data-open-search hidden><span class="magnifier" aria-hidden="true"></span> Cari <kbd>Ctrl K</kbd></button>
+      <div class="nav-tools">
+        <button class="button search-trigger" type="button" data-open-search hidden><span class="magnifier" aria-hidden="true"></span> Cari <kbd>Ctrl K</kbd></button>
+        <button class="button theme-toggle" type="button" data-theme-toggle aria-label="Mode gelap" aria-pressed="false" hidden>Mode gelap</button>
+      </div>
     </nav>
   </header>
 
   <main id="main">
     <section id="beranda" class="shell hero" aria-labelledby="nama">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="dot"></span> Web Developer <span class="label-divider"></span> Depok, Indonesia</p>
-        <h1 id="nama">Akbar Fitri<br>Andhika<span>.</span></h1>
-        <p class="intro">Mahasiswa Informatika UPN Veteran Jakarta. Saya membangun antarmuka web yang responsif dan menghubungkannya dengan layanan yang dibutuhkan pengguna.</p>
+        <p class="eyebrow">Web Developer, Depok</p>
+        <h1 id="nama">Akbar Fitri<br>Andhika</h1>
+        <p class="intro">Saya kuliah Informatika di UPN Veteran Jakarta dan mengerjakan aplikasi web, dari tampilan hingga integrasi API.</p>
         <div class="actions">
-          <a class="button primary" href="#aplikasi">Jelajahi proyek <span aria-hidden="true">↘</span></a>
-          <a class="button" href="#tentang">Lihat profil <span aria-hidden="true">↓</span></a>
+          <a class="button primary" href="#aplikasi">Lihat proyek</a>
+          <a class="button" href="#tentang">Lihat profil</a>
         </div>
       </div>
       <figure class="portrait">
         <img src="./akbar.jpg" alt="Akbar Fitri Andhika mengenakan jaket Himpunan Mahasiswa Informatika UPN Veteran Jakarta" width="1120" height="747" fetchpriority="high">
-        <figcaption><span>Akbar Fitri Andhika</span><a href="https://github.com/akbar875">GitHub ↗</a></figcaption>
+        <figcaption><span>Akbar Fitri Andhika</span><a href="https://github.com/akbar875">GitHub</a></figcaption>
       </figure>
     </section>
 
-    <div class="shell jump-grid" aria-label="Jelajahi portofolio">
-      <a href="#aplikasi"><span class="eyebrow">Aplikasi web</span><strong>SIPFAS dan proyek lainnya <span aria-hidden="true">↗</span></strong></a>
-      <a href="#game"><span class="eyebrow">Game browser</span><strong>Tic Tac Toe dan Pac-Man <span aria-hidden="true">↗</span></strong></a>
-      <a href="#pengalaman"><span class="eyebrow">Linimasa</span><strong>Pengalaman kerja dan organisasi <span aria-hidden="true">↗</span></strong></a>
-    </div>
-
     <section id="tentang" class="shell section profile" aria-labelledby="tentang-title" data-search="Profil Akbar">
       <div class="profile-intro">
-        <p class="eyebrow">Profil</p>
+        
         <h2 id="tentang-title">Tentang saya</h2>
-        <p class="lead">Saya mahasiswa S1 Informatika di UPN Veteran Jakarta dengan minat pada frontend, desain UI/UX, dan pengembangan backend. Dalam proyek tim, saya mengerjakan integrasi REST API dan layanan berbasis microservices.</p>
-        <a class="button" href="https://www.linkedin.com/in/akbar-fitri-andhika-1b2353320">Profil LinkedIn <span aria-hidden="true">↗</span></a>
+        <p class="lead">Saya mengerjakan antarmuka web dan integrasi REST API. Di beberapa proyek tim, saya juga mengembangkan layanan dengan arsitektur microservices.</p>
+        <a class="button" href="https://www.linkedin.com/in/akbar-fitri-andhika-1b2353320">Profil LinkedIn</a>
       </div>
       <div class="profile-facts">
         <div class="education" id="pendidikan" data-search="Pendidikan" data-keywords="UPN universitas S1 IPK">
           <p class="eyebrow">Pendidikan</p>
           <h3>S1 Informatika</h3>
           <p>Universitas Pembangunan Nasional “Veteran” Jakarta</p>
-          <p>Agustus 2024 – sekarang · IPK 3,92/4,00</p>
+          <p>Sejak Agustus 2024. IPK 3,92/4,00</p>
         </div>
         <div class="capabilities" id="keahlian" data-search="Keahlian teknis" data-keywords="React Node Express Laravel Docker Figma">
           <p class="eyebrow">Keahlian</p>
@@ -75,21 +78,118 @@
       </div>
     </section>
 
-    <section id="pengalaman" class="shell section experience" aria-labelledby="pengalaman-title" data-search="Linimasa pengalaman" data-keywords="Diskominfo Depok Mobile Application Developer KSM Multimedia organisasi robotika kepemimpinan">
+    <section id="pengalaman" class="shell section experience" aria-labelledby="pengalaman-title" data-search="Pengalaman" data-keywords="Diskominfo Depok Pengembang Web Web Developer KSM Multimedia Staff Tim Riset robotika HMIF organisasi">
       <div class="section-heading">
-        <div><p class="eyebrow">Kerja dan organisasi</p><h2 id="pengalaman-title">Pengalaman</h2></div>
+        <div><h2 id="pengalaman-title">Pengalaman</h2></div>
         <div class="project-links">
-          <a class="button" href="https://www.linkedin.com/in/akbar-fitri-andhika-1b2353320">LinkedIn <span aria-hidden="true">↗</span></a>
-          <button class="button" type="button" data-toggle-timeline hidden>Buka semua <span aria-hidden="true">+</span></button>
+          <a class="button" href="https://www.linkedin.com/in/akbar-fitri-andhika-1b2353320">LinkedIn</a>
+          <button class="button" type="button" data-toggle-timeline hidden>Buka semua</button>
         </div>
       </div>
       <div class="timeline">
-        <details open><summary><span class="eyebrow">Mulai Agustus 2026 · Pengembangan aplikasi</span><h3>Mobile Application Developer</h3><span class="details-icon" aria-hidden="true"></span></summary><p>Dinas Komunikasi dan Informatika Kota Depok.</p></details>
-        <details><summary><span class="eyebrow">Mulai Februari 2026 · Organisasi</span><h3>Anggota KSM Multimedia UPNVJ</h3><span class="details-icon" aria-hidden="true"></span></summary><p>Kegiatan Studi Mahasiswa Multimedia Universitas Pembangunan Nasional “Veteran” Jakarta.</p></details>
-        <details><summary><span class="eyebrow">Sejak Februari 2026 · Riset</span><h3>Staf Tim Riset Robotika</h3><span class="details-icon" aria-hidden="true"></span></summary><p>Berpartisipasi dalam riset, pengujian, dan evaluasi proyek robotika serta membantu menyampaikan materi dasar kepada anggota.</p></details>
-        <details><summary><span class="eyebrow">Sejak Januari 2026 · Organisasi</span><h3>Ketua Departemen Ekonomi Kreatif</h3><span class="details-icon" aria-hidden="true"></span></summary><p>Mengoordinasikan program kerja Himpunan Mahasiswa S1 Informatika dan memimpin pelaksanaan program bazar dari perencanaan hingga evaluasi.</p></details>
-        <details><summary><span class="eyebrow">Januari – Desember 2025 · Organisasi</span><h3>Staf Ekonomi Kreatif</h3><span class="details-icon" aria-hidden="true"></span></summary><p>Menjadi mentor Masa Bimbingan Jurusan dan memimpin program merchandise Himpunan Mahasiswa S1 Informatika, termasuk promosi dan distribusi.</p></details>
-        <details><summary><span class="eyebrow">Januari – Desember 2025 · Robotika</span><h3>Anggota Kegiatan Studi Mahasiswa Robotika</h3><span class="details-icon" aria-hidden="true"></span></summary><p>Membantu perancangan dan perakitan robot sumo serta terlibat dalam perakitan dan pengujian awal pesawat model trainer.</p></details>
+        <div class="experience-entry">
+          <details open>
+            <summary><span class="experience-date">Feb 2026 - Saat ini · 11 bln</span><h3 class="experience-heading"><span class="experience-role">Staff Tim Riset</span><span class="experience-org">KSM Robotika</span></h3><span class="details-icon" aria-hidden="true"></span></summary>
+            <div class="experience-body">
+                <p class="experience-location">Gabungan</p>
+                <p>Berperan sebagai Staf Tim Riset KSM Robotika UPN Veteran Jakarta dengan fokus pada penelitian dan pengembangan teknologi robotika serta Internet of Things (IoT).</p>
+                <ul>
+                  <li>Melakukan riset mengenai teknologi robotika, mikrokontroler, sensor, dan aktuator.</li>
+                  <li>Mengembangkan konsep dan prototipe robot berdasarkan hasil riset.</li>
+                  <li>Melakukan pengujian dan evaluasi terhadap perangkat keras serta perangkat lunak robot.</li>
+                  <li>Mengidentifikasi permasalahan teknis dan mencari solusi untuk meningkatkan kinerja sistem.</li>
+                  <li>Berkolaborasi dengan tim dalam mengembangkan inovasi dan proyek robotika.</li>
+                </ul>
+              </div>
+          </details>
+          <a class="button experience-detail" href="https://github.com/akbar875/portfolio-details/blob/main/staf-riset-robotika.md" aria-label="Detail Staff Tim Riset, KSM Robotika">Detail</a>
+        </div>
+        <div class="experience-entry">
+          <details>
+            <summary><span class="experience-date">Feb 2026 - Saat ini · 11 bln</span><h3 class="experience-heading"><span class="experience-role">Anggota</span><span class="experience-org">KSM Multimedia UPNVJ</span></h3><span class="details-icon" aria-hidden="true"></span></summary>
+            <div class="experience-body">
+                <p class="experience-location">Jarak jauh</p>
+                <p>Aktif sebagai anggota KSM Multimedia UPN Veteran Jakarta dengan fokus pada pembelajaran dan pengembangan website.</p>
+                <ul>
+                  <li>Mengikuti kelas Web Development untuk meningkatkan keterampilan pemrograman dan pengembangan antarmuka website.</li>
+                  <li>Mempelajari dan menerapkan HTML, CSS, serta JavaScript dalam pengembangan website.</li>
+                  <li>Mengembangkan proyek SimpanDulu, sebuah aplikasi berbasis web yang memungkinkan pengguna menyimpan, mengelola, dan membaca kembali artikel secara praktis.</li>
+                  <li>Menggunakan Git dan GitHub untuk pengelolaan kode program.</li>
+                  <li>Mengembangkan kemampuan pemecahan masalah melalui praktik dan pengerjaan proyek pengembangan website.</li>
+                </ul>
+                <p>Project: <a class="text-link" href="https://front-end-eta-jade.vercel.app/">https://front-end-eta-jade.vercel.app/</a></p>
+              </div>
+          </details>
+          <a class="button experience-detail" href="https://github.com/akbar875/portfolio-details/blob/main/ksm-multimedia.md" aria-label="Detail Anggota, KSM Multimedia UPNVJ">Detail</a>
+        </div>
+        <div class="experience-entry">
+          <details>
+            <summary><span class="experience-date">Jan 2026 - Saat ini · 1 thn</span><h3 class="experience-heading"><span class="experience-role">Kepala Departemen Ekonomi Kreatif</span><span class="experience-org">Himpunan Mahasiswa Informatika (HMIF) UPNVJ</span></h3><span class="details-icon" aria-hidden="true"></span></summary>
+            <div class="experience-body">
+                <p>Menjabat sebagai Kepala Departemen Ekonomi Kreatif Himpunan Mahasiswa Informatika (HMIF) UPN Veteran Jakarta dengan tanggung jawab dalam pengembangan kewirausahaan dan pengelolaan sumber pendanaan organisasi.</p>
+                <ul>
+                  <li>Memimpin dan mengoordinasikan anggota departemen dalam merencanakan serta menjalankan program kerja.</li>
+                  <li>Mengembangkan strategi bisnis, pemasaran, dan penjualan produk untuk mendukung kemandirian finansial organisasi.</li>
+                  <li>Mengelola pengembangan merchandise dan kegiatan kewirausahaan mahasiswa.</li>
+                  <li>Membangun peluang kerja sama dengan pihak internal maupun eksternal organisasi.</li>
+                  <li>Melakukan pemantauan dan evaluasi program kerja untuk memastikan pencapaian target departemen.</li>
+                  <li>Mendorong kreativitas, inovasi, dan pengembangan potensi kewirausahaan anggota.</li>
+                </ul>
+              </div>
+          </details>
+          <a class="button experience-detail" href="https://github.com/akbar875/portfolio-details/blob/main/ketua-ekonomi-kreatif.md" aria-label="Detail Kepala Departemen Ekonomi Kreatif, Himpunan Mahasiswa Informatika (HMIF) UPNVJ">Detail</a>
+        </div>
+        <div class="experience-entry">
+          <details>
+            <summary><span class="experience-date">Jan 2025 - Des 2025 · 1 thn</span><h3 class="experience-heading"><span class="experience-role">Staff Ekonomi Kreatif</span><span class="experience-org">Himpunan Mahasiswa Informatika (HMIF) UPNVJ</span></h3><span class="details-icon" aria-hidden="true"></span></summary>
+            <div class="experience-body">
+                <p class="experience-location">Di lokasi</p>
+                <p>Berperan sebagai Staf Departemen Ekonomi Kreatif Himpunan Mahasiswa Informatika (HMIF) UPN Veteran Jakarta dengan fokus pada kegiatan kewirausahaan dan pengembangan sumber pendanaan organisasi.</p>
+                <ul>
+                  <li>Berpartisipasi dalam perencanaan dan pelaksanaan program kerja departemen.</li>
+                  <li>Bertanggung jawab sebagai ketua pelaksana program kerja merchandise HMIF, mulai dari perencanaan produk hingga pemasaran dan penjualan.</li>
+                  <li>Terlibat dalam kegiatan penjualan produk untuk mendukung pendanaan organisasi.</li>
+                  <li>Melakukan analisis peluang usaha dan menyusun strategi pemasaran sesuai dengan target konsumen.</li>
+                  <li>Berkolaborasi dengan anggota departemen dalam mengembangkan ide bisnis dan mengevaluasi pelaksanaan program kerja.</li>
+                </ul>
+              </div>
+          </details>
+          <a class="button experience-detail" href="https://github.com/akbar875/portfolio-details/blob/main/staf-ekonomi-kreatif.md" aria-label="Detail Staff Ekonomi Kreatif, Himpunan Mahasiswa Informatika (HMIF) UPNVJ">Detail</a>
+        </div>
+        <div class="experience-entry">
+          <details>
+            <summary><span class="experience-date">Agt 2026 - Des 2026 · 5 bln</span><h3 class="experience-heading"><span class="experience-role">Pengembang Web</span><span class="experience-org">Dinas Komunikasi dan Informatika Kota Depok · Magang</span></h3><span class="details-icon" aria-hidden="true"></span></summary>
+            <div class="experience-body">
+                <p class="experience-location">Depok, Jawa Barat, Indonesia · Di lokasi</p>
+                <p>Melaksanakan kegiatan magang sebagai Web Developer di Dinas Komunikasi dan Informatika Kota Depok dengan fokus pada pengembangan, pemeliharaan, dan pengujian aplikasi.</p>
+                <ul>
+                  <li>Mengembangkan website SIPFAS sebagai platform pengaduan masyarakat untuk melaporkan kerusakan fasilitas umum di Kota Depok.</li>
+                  <li>Melakukan pengujian fungsional website untuk memastikan fitur berjalan dengan baik.</li>
+                  <li>Melakukan pembaruan dan validasi data untuk menjaga keakuratan informasi pada website.</li>
+                  <li>Mempelajari dan menerapkan Flutter serta Dart dalam pengembangan aplikasi mobile.</li>
+                  <li>Berkolaborasi dengan tim dalam menyelesaikan tugas pengembangan, mengidentifikasi kendala teknis, dan melakukan perbaikan sistem.</li>
+                  <li>Menggunakan Jira untuk pengelolaan tugas dan pemantauan progres pengembangan.</li>
+                </ul>
+              </div>
+          </details>
+          <a class="button experience-detail" href="https://github.com/akbar875/portfolio-details/blob/main/diskominfo-depok.md" aria-label="Detail Pengembang Web, Dinas Komunikasi dan Informatika Kota Depok · Magang">Detail</a>
+        </div>
+        <div class="experience-entry">
+          <details>
+            <summary><span class="experience-date">Feb 2025 - Des 2025 · 11 bln</span><h3 class="experience-heading"><span class="experience-role">Anggota</span><span class="experience-org">KSM Robotika</span></h3><span class="details-icon" aria-hidden="true"></span></summary>
+            <div class="experience-body">
+                <p class="experience-location">Di lokasi</p>
+                <p>Aktif sebagai anggota KSM Robotika UPN Veteran Jakarta dengan fokus pada pengembangan robotika dan Internet of Things (IoT).</p>
+                <ul>
+                  <li>Mempelajari pemrograman mikrokontroler seperti ESP32 serta integrasi sensor dan aktuator.</li>
+                  <li>Berpartisipasi dalam perancangan, perakitan, dan pengujian robot sumo.</li>
+                  <li>Terlibat dalam proyek pengembangan pesawat aeromodeling jenis trainer.</li>
+                  <li>Mengembangkan kemampuan pemecahan masalah, kerja sama tim, dan keterampilan teknis melalui berbagai kegiatan dan proyek robotika.</li>
+                </ul>
+              </div>
+          </details>
+          <a class="button experience-detail" href="https://github.com/akbar875/portfolio-details/blob/main/anggota-robotika.md" aria-label="Detail Anggota, KSM Robotika">Detail</a>
+        </div>
       </div>
     </section>
 
@@ -97,56 +197,108 @@
       <div class="shell">
         <div class="section-heading">
           <h2 id="aplikasi-title">Proyek aplikasi</h2>
-          <a class="button" href="https://github.com/akbar875?tab=repositories">Repositori GitHub <span aria-hidden="true">↗</span></a>
+          <a class="button" href="https://github.com/akbar875/portfolio-details">Dokumentasi proyek</a>
         </div>
-        <article class="featured" id="sipfas" data-search="SIPFAS" data-keywords="pelaporan fasilitas umum Depok React TypeScript NestJS PostgreSQL">
+        <article class="featured project-card" id="sipfas" data-search="SIPFAS" data-keywords="pelaporan fasilitas umum Depok React TypeScript NestJS PostgreSQL">
           <figure class="feature-cover">
             <a href="./sipfas.webp" aria-label="Perbesar tangkapan layar SIPFAS">
               <img src="./sipfas.webp" alt="Halaman utama portal warga SIPFAS dengan tombol Buat laporan dan Cek laporan" width="1280" height="770" loading="lazy">
             </a>
-            <figcaption><span>Portal warga SIPFAS</span><a href="./sipfas.webp">Lihat ukuran penuh ↗</a></figcaption>
+            <figcaption><span>Portal warga SIPFAS</span><a href="./sipfas.webp">Lihat ukuran penuh</a></figcaption>
           </figure>
           <div class="project-info">
-            <p class="eyebrow">Aplikasi layanan publik</p>
-            <h3>SIPFAS</h3>
-            <p>Sistem Pengaduan Fasilitas Umum Kota Depok. Warga dapat melaporkan kerusakan fasilitas tanpa membuat akun dan memantau penanganannya dengan kode pelacakan.</p>
-            <ul class="tags" aria-label="Teknologi SIPFAS"><li>React</li><li>TypeScript</li><li>NestJS</li><li>PostgreSQL</li><li>MapLibre GL</li></ul>
-            <details class="project-details"><summary>Alur penanganan laporan <span class="details-icon" aria-hidden="true"></span></summary><p>Warga mengirim foto dan menandai lokasi fasilitas. Portal petugas mendukung verifikasi, penugasan, dan pembaruan progres sesuai peran.</p></details>
-            <div class="actions">
-              <a class="button primary" href="https://sipfas.vercel.app/">Portal warga <span aria-hidden="true">↗</span></a>
-              <a class="button" href="https://github.com/akbar875/SIPFAS">Kode sumber <span aria-hidden="true">↗</span></a>
+              <p class="eyebrow">Aplikasi layanan publik</p><h3><a class="project-title" href="https://github.com/akbar875/portfolio-details/blob/main/sipfas.md">SIPFAS</a></h3>
+              <p>Warga Depok bisa melaporkan fasilitas umum yang rusak dan mengikuti penanganannya dengan kode pelacakan.</p>
+              <div class="project-languages">
+                <p>Bahasa di GitHub</p>
+                <ul class="language-list" aria-label="Komposisi bahasa di GitHub">
+                  <li><div class="language-label"><span>TypeScript</span><span>75,41%</span></div><span class="language-track" aria-hidden="true"><span style="--share:75.40832%"></span></span></li>
+                  <li><div class="language-label"><span>CSS</span><span>9,89%</span></div><span class="language-track" aria-hidden="true"><span style="--share:9.88731%"></span></span></li>
+                  <li><div class="language-label"><span>Python</span><span>8,92%</span></div><span class="language-track" aria-hidden="true"><span style="--share:8.92469%"></span></span></li>
+                  <li><div class="language-label"><span>JavaScript</span><span>5,52%</span></div><span class="language-track" aria-hidden="true"><span style="--share:5.51601%"></span></span></li>
+                  <li><div class="language-label"><span>HTML</span><span>0,08%</span></div><span class="language-track" aria-hidden="true"><span style="--share:0.08453%"></span></span></li>
+                  <li><div class="language-label"><span>Shell</span><span>0,08%</span></div><span class="language-track" aria-hidden="true"><span style="--share:0.07975%"></span></span></li>
+                  <li><div class="language-label"><span>PLpgSQL</span><span>0,06%</span></div><span class="language-track" aria-hidden="true"><span style="--share:0.05545%"></span></span></li>
+                  <li><div class="language-label"><span>PowerShell</span><span>0,04%</span></div><span class="language-track" aria-hidden="true"><span style="--share:0.04393%"></span></span></li>
+                </ul>
+              </div>
+              
+              <div class="project-links"><a class="text-link project-detail-link" href="https://github.com/akbar875/portfolio-details/blob/main/sipfas.md" aria-label="Detail SIPFAS">Detail proyek</a><a class="button primary" href="https://sipfas.vercel.app/">Portal warga</a><a class="text-link" href="https://github.com/akbar875/SIPFAS">GitHub</a></div>
             </div>
-          </div>
-        </article>
+          </article>
         <div class="project-grid">
-          <article class="project" id="photoblur" data-search="PhotoBlur" data-keywords="AI foto wajah React Express">
+          <article class="project project-card" id="photoblur" data-search="PhotoBlur" data-keywords="AI foto wajah React Express">
             <div class="project-image photo"><img src="./photoblur.jpg" alt="Tangkapan layar halaman awal PhotoBlur" width="1120" height="538" loading="lazy"></div>
-            <div class="project-info"><p class="eyebrow">Aplikasi web</p><h3>PhotoBlur</h3><p>Aplikasi yang memburamkan wajah secara otomatis pada foto dengan alur unggah yang sederhana.</p><ul class="tags" aria-label="Teknologi PhotoBlur"><li>React</li><li>Express</li><li>Node.js</li></ul><a class="text-link" href="https://photoblur-production.up.railway.app/">Buka PhotoBlur ↗</a></div>
-          </article>
-          <article class="project" id="garapan" data-search="Garapan" data-keywords="UI UX marketplace freelancer">
-            <div class="project-image garapan"><img src="./garapan.jpg" alt="Rancangan tampilan mobile marketplace Garapan" width="769" height="1600" loading="lazy"></div>
-            <div class="project-info"><p class="eyebrow">Konsep UI/UX</p><h3>Garapan</h3><p>Rancangan marketplace untuk mempertemukan pemilik proyek IT dengan talenta mahasiswa.</p><ul class="tags" aria-label="Bidang Garapan"><li>UI/UX</li><li>Desain mobile</li></ul><a class="text-link" href="./garapan.jpg">Lihat rancangan ↗</a></div>
-          </article>
-          <article class="project" id="matchama" data-search="MatchaMa" data-keywords="landing page html css javascript">
-            <div class="project-image matcha"><img src="./matchama.jpg" alt="Tangkapan layar landing page MatchaMa" width="1120" height="540" loading="lazy"></div>
-            <div class="project-info"><p class="eyebrow">Landing page</p><h3>MatchaMa</h3><p>Landing page responsif untuk minuman matcha dengan modal pemesanan dan Google Maps.</p><ul class="tags" aria-label="Teknologi MatchaMa"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul><div class="project-links"><a class="text-link" href="https://matcha-web-tau.vercel.app/">Demo ↗</a><a class="text-link" href="https://github.com/akbar875/Matcha-Web">Kode sumber ↗</a></div></div>
-          </article>
-          <article class="project" id="air-quality" data-search="Air Quality Monitoring System" data-keywords="AQI lingkungan kualitas udara REST API microservices">
             <div class="project-info">
-              <p class="eyebrow">Juni 2026 · Proyek tim</p>
-              <h3>Air Quality Monitoring System</h3>
-              <p>Sistem pemantauan kualitas udara dengan dua layanan untuk memproses indeks kualitas udara dan data kondisi lingkungan.</p>
-              <ul class="tags" aria-label="Teknologi Air Quality Monitoring System"><li>REST API</li><li>Microservices</li></ul>
-              <details class="project-details"><summary>Kontribusi saya <span class="details-icon" aria-hidden="true"></span></summary><p>Mengembangkan AQI Service dan Environment Service serta mengintegrasikan keduanya melalui REST API bersama tim.</p></details>
+              <p class="eyebrow">Aplikasi web</p><h3><a class="project-title" href="https://github.com/akbar875/portfolio-details/blob/main/photoblur.md">PhotoBlur</a></h3>
+              <p>Unggah foto untuk memburamkan wajah secara otomatis.</p>
+              <div class="project-languages">
+                <p>Bahasa di GitHub</p>
+                <ul class="language-list" aria-label="Komposisi bahasa di GitHub">
+                  <li><div class="language-label"><span>JavaScript</span><span>55,48%</span></div><span class="language-track" aria-hidden="true"><span style="--share:55.48156%"></span></span></li>
+                  <li><div class="language-label"><span>CSS</span><span>20,30%</span></div><span class="language-track" aria-hidden="true"><span style="--share:20.29980%"></span></span></li>
+                  <li><div class="language-label"><span>HTML</span><span>15,28%</span></div><span class="language-track" aria-hidden="true"><span style="--share:15.27865%"></span></span></li>
+                  <li><div class="language-label"><span>Python</span><span>7,96%</span></div><span class="language-track" aria-hidden="true"><span style="--share:7.96148%"></span></span></li>
+                  <li><div class="language-label"><span>Dockerfile</span><span>0,82%</span></div><span class="language-track" aria-hidden="true"><span style="--share:0.82223%"></span></span></li>
+                  <li><div class="language-label"><span>Shell</span><span>0,16%</span></div><span class="language-track" aria-hidden="true"><span style="--share:0.15627%"></span></span></li>
+                </ul>
+              </div>
+              
+              <div class="project-links"><a class="text-link project-detail-link" href="https://github.com/akbar875/portfolio-details/blob/main/photoblur.md" aria-label="Detail PhotoBlur">Detail proyek</a><a class="text-link" href="https://photoblur-production.up.railway.app/">Buka PhotoBlur</a><a class="text-link" href="https://github.com/akbar875/PhotoBlur">GitHub</a></div>
             </div>
           </article>
-          <article class="project" id="perpustakaan-digital" data-search="Sistem Informasi Perpustakaan Digital" data-keywords="perpustakaan Laravel Node MySQL Docker API Gateway">
+          <article class="project project-card" id="garapan" data-search="Garapan" data-keywords="UI UX marketplace freelancer">
+            <div class="project-image garapan"><img src="./garapan.jpg" alt="Rancangan tampilan mobile marketplace Garapan" width="769" height="1600" loading="lazy"></div>
             <div class="project-info">
-              <p class="eyebrow">April 2026 · Proyek full-stack</p>
-              <h3>Sistem Informasi Perpustakaan Digital</h3>
-              <p>Sistem perpustakaan berbasis microservices yang menghubungkan layanan autentikasi, koleksi, dan keanggotaan.</p>
-              <ul class="tags" aria-label="Teknologi Perpustakaan Digital"><li>Node.js</li><li>Express</li><li>Laravel</li><li>MySQL</li><li>Docker Compose</li></ul>
+              <p class="eyebrow">Konsep UI/UX</p><h3><a class="project-title" href="https://github.com/akbar875/portfolio-details/blob/main/garapan.md">Garapan</a></h3>
+              <p>Rancangan marketplace yang mempertemukan mahasiswa dengan pemilik proyek IT.</p>
+              <ul class="tags" aria-label="Teknologi dan metode"><li>UI/UX</li><li>Desain antarmuka mobile</li></ul>
+              
+              <div class="project-links"><a class="text-link project-detail-link" href="https://github.com/akbar875/portfolio-details/blob/main/garapan.md" aria-label="Detail Garapan">Detail proyek</a><a class="text-link" href="https://akbar875.github.io/portfolio-akbar/garapan.jpg">Lihat rancangan</a></div>
+            </div>
+          </article>
+          <article class="project project-card" id="matchama" data-search="MatchaMa" data-keywords="landing page html css javascript">
+            <div class="project-image matcha"><img src="./matchama.jpg" alt="Tangkapan layar landing page MatchaMa" width="1120" height="540" loading="lazy"></div>
+            <div class="project-info">
+              <p class="eyebrow">Landing page</p><h3><a class="project-title" href="https://github.com/akbar875/portfolio-details/blob/main/matchama.md">MatchaMa</a></h3>
+              <p>Halaman produk minuman matcha dengan modal pemesanan dan peta lokasi toko.</p>
+              <div class="project-languages">
+                <p>Bahasa di GitHub</p>
+                <ul class="language-list" aria-label="Komposisi bahasa di GitHub">
+                  <li><div class="language-label"><span>CSS</span><span>53,32%</span></div><span class="language-track" aria-hidden="true"><span style="--share:53.32431%"></span></span></li>
+                  <li><div class="language-label"><span>HTML</span><span>40,71%</span></div><span class="language-track" aria-hidden="true"><span style="--share:40.70958%"></span></span></li>
+                  <li><div class="language-label"><span>JavaScript</span><span>5,97%</span></div><span class="language-track" aria-hidden="true"><span style="--share:5.96611%"></span></span></li>
+                </ul>
+              </div>
+              
+              <div class="project-links"><a class="text-link project-detail-link" href="https://github.com/akbar875/portfolio-details/blob/main/matchama.md" aria-label="Detail MatchaMa">Detail proyek</a><a class="text-link" href="https://matcha-web-tau.vercel.app/">Buka demo</a><a class="text-link" href="https://github.com/akbar875/Matcha-Web">GitHub</a></div>
+            </div>
+          </article>
+          <article class="project project-card" id="air-quality" data-search="Air Quality Monitoring System" data-keywords="AQI lingkungan kualitas udara REST API microservices">
+            <div class="project-info">
+              <p class="eyebrow">Juni 2026, Proyek tim</p><h3><a class="project-title" href="https://github.com/akbar875/portfolio-details/blob/main/air-quality.md">Air Quality Monitoring System</a></h3>
+              <p>Dua layanan memproses indeks kualitas udara dan data kondisi lingkungan.</p>
+              <ul class="tags" aria-label="Teknologi dan metode"><li>Node.js</li><li>REST API</li><li>Microservices</li></ul>
+              <details class="project-details"><summary>Kontribusi saya <span class="details-icon" aria-hidden="true"></span></summary><p>Mengembangkan AQI Service dan Environment Service serta mengintegrasikan keduanya melalui REST API bersama tim.</p></details>
+              <div class="project-links"><a class="text-link project-detail-link" href="https://github.com/akbar875/portfolio-details/blob/main/air-quality.md" aria-label="Detail Air Quality Monitoring System">Detail proyek</a></div>
+            </div>
+          </article>
+          <article class="project project-card" id="perpustakaan-digital" data-search="Sistem Informasi Perpustakaan Digital" data-keywords="perpustakaan Laravel Node MySQL Docker API Gateway">
+            <div class="project-info">
+              <p class="eyebrow">April 2026, Proyek full-stack</p><h3><a class="project-title" href="https://github.com/akbar875/portfolio-details/blob/main/perpustakaan-digital.md">Sistem Informasi Perpustakaan Digital</a></h3>
+              <p>Layanan perpustakaan, autentikasi, dan keanggotaan terhubung lewat satu API Gateway.</p>
+              <div class="project-languages">
+                <p>Bahasa di GitHub</p>
+                <ul class="language-list" aria-label="Komposisi bahasa di GitHub">
+                  <li><div class="language-label"><span>Blade</span><span>39,13%</span></div><span class="language-track" aria-hidden="true"><span style="--share:39.13194%"></span></span></li>
+                  <li><div class="language-label"><span>PHP</span><span>38,26%</span></div><span class="language-track" aria-hidden="true"><span style="--share:38.25705%"></span></span></li>
+                  <li><div class="language-label"><span>JavaScript</span><span>22,06%</span></div><span class="language-track" aria-hidden="true"><span style="--share:22.05887%"></span></span></li>
+                  <li><div class="language-label"><span>Dockerfile</span><span>0,37%</span></div><span class="language-track" aria-hidden="true"><span style="--share:0.36730%"></span></span></li>
+                  <li><div class="language-label"><span>CSS</span><span>0,18%</span></div><span class="language-track" aria-hidden="true"><span style="--share:0.18483%"></span></span></li>
+                </ul>
+              </div>
               <details class="project-details"><summary>Kontribusi saya <span class="details-icon" aria-hidden="true"></span></summary><p>Mengintegrasikan ketiga layanan melalui API Gateway dan menyiapkan Docker Compose untuk menjalankan layanan serta basis data bersama.</p></details>
+              <div class="project-links"><a class="text-link project-detail-link" href="https://github.com/akbar875/portfolio-details/blob/main/perpustakaan-digital.md" aria-label="Detail Sistem Informasi Perpustakaan Digital">Detail proyek</a><a class="text-link" href="https://youtu.be/A0i09j8c6DY">Tonton demo</a><a class="text-link" href="https://github.com/akbar875/uts-pplos-a-2410511011">GitHub</a></div>
             </div>
           </article>
         </div>
@@ -154,34 +306,60 @@
     </section>
 
     <section id="game" class="shell section games" aria-labelledby="game-title" data-search="Proyek game" data-keywords="game permainan browser">
-      <div class="section-heading"><div><p class="eyebrow">Eksperimen di browser</p><h2 id="game-title">Proyek game</h2></div></div>
+      <div class="section-heading"><div><h2 id="game-title">Proyek game</h2></div></div>
       <div class="game-grid">
-        <article class="project" id="tic-tac-toe" data-search="Tic Tac Toe" data-keywords="game minimax bot">
+        <article class="project project-card" id="tic-tac-toe" data-search="Tic Tac Toe" data-keywords="game minimax bot">
           <div class="project-image tictactoe"><img src="./tictactoe.png" alt="Tangkapan layar permainan Tic Tac Toe" width="735" height="392" loading="lazy"></div>
-          <div class="project-info"><h3>Tic Tac Toe</h3><p>Main berdua atau hadapi bot yang menggunakan algoritma Minimax.</p><div class="project-links"><a class="button primary" href="https://tic-tac-toe-theta.vercel.app/" data-play-game="Tic Tac Toe" aria-haspopup="dialog">Mainkan Tic Tac Toe <span aria-hidden="true">▷</span></a><a class="text-link" href="https://github.com/akbar875/TicTacToe">Kode sumber ↗</a></div></div>
-        </article>
-        <article class="project" id="pac-man" data-search="Pac-Man" data-keywords="game pacman canvas javascript">
-          <div class="project-image pacman" aria-hidden="true"><span>Pac-Man<span>.</span></span><span class="pacman-key">HTML5 Canvas</span></div>
-          <div class="project-info"><h3>Pac-Man</h3><p>Proyek game berbasis HTML5 Canvas dan JavaScript, dengan sistem skor, nyawa, serta kontrol tombol panah atau WASD.</p><div class="project-links"><a class="button primary" href="https://akbar875.github.io/Pacman-game/?v=sprite" data-play-game="Pac-Man" data-pacman aria-haspopup="dialog">Mainkan Pac-Man <span aria-hidden="true">▷</span></a><a class="text-link" href="https://github.com/akbar875/Pacman-game">Kode sumber ↗</a></div></div>
-        </article>
+          <div class="project-info">
+              <h3><a class="project-title" href="https://github.com/akbar875/portfolio-details/blob/main/tic-tac-toe.md">Tic Tac Toe</a></h3>
+              <p>Main berdua atau lawan bot yang memakai algoritma Minimax.</p>
+              <div class="project-languages">
+                <p>Bahasa di GitHub</p>
+                <ul class="language-list" aria-label="Komposisi bahasa di GitHub">
+                  <li><div class="language-label"><span>JavaScript</span><span>80,45%</span></div><span class="language-track" aria-hidden="true"><span style="--share:80.45034%"></span></span></li>
+                  <li><div class="language-label"><span>HTML</span><span>10,85%</span></div><span class="language-track" aria-hidden="true"><span style="--share:10.84806%"></span></span></li>
+                  <li><div class="language-label"><span>CSS</span><span>8,70%</span></div><span class="language-track" aria-hidden="true"><span style="--share:8.70160%"></span></span></li>
+                </ul>
+              </div>
+              
+              <div class="project-links"><a class="text-link project-detail-link" href="https://github.com/akbar875/portfolio-details/blob/main/tic-tac-toe.md" aria-label="Detail Tic Tac Toe">Detail proyek</a><a class="button primary" href="https://tic-tac-toe-theta.vercel.app/" data-play-game="Tic Tac Toe" aria-haspopup="dialog">Mainkan Tic Tac Toe</a><a class="text-link" href="https://github.com/akbar875/TicTacToe">GitHub</a></div>
+            </div>
+          </article>
+        <article class="project project-card" id="pac-man" data-search="Pac-Man" data-keywords="game pacman canvas javascript">
+          <div class="project-image pacman" aria-hidden="true">Pac-Man</div>
+          <div class="project-info">
+              <h3><a class="project-title" href="https://github.com/akbar875/portfolio-details/blob/main/pac-man.md">Pac-Man</a></h3>
+              <p>Game browser dengan skor dan tiga nyawa. Gunakan tombol panah atau WASD.</p>
+              <div class="project-languages">
+                <p>Bahasa di GitHub</p>
+                <ul class="language-list" aria-label="Komposisi bahasa di GitHub">
+                  <li><div class="language-label"><span>JavaScript</span><span>89,73%</span></div><span class="language-track" aria-hidden="true"><span style="--share:89.72841%"></span></span></li>
+                  <li><div class="language-label"><span>CSS</span><span>5,61%</span></div><span class="language-track" aria-hidden="true"><span style="--share:5.61037%"></span></span></li>
+                  <li><div class="language-label"><span>HTML</span><span>4,66%</span></div><span class="language-track" aria-hidden="true"><span style="--share:4.66122%"></span></span></li>
+                </ul>
+              </div>
+              
+              <div class="project-links"><a class="text-link project-detail-link" href="https://github.com/akbar875/portfolio-details/blob/main/pac-man.md" aria-label="Detail Pac-Man">Detail proyek</a><a class="button primary" href="https://akbar875.github.io/Pacman-game/?v=sprite" data-play-game="Pac-Man" data-pacman aria-haspopup="dialog">Mainkan Pac-Man</a><a class="text-link" href="https://github.com/akbar875/Pacman-game">GitHub</a></div>
+            </div>
+          </article>
       </div>
     </section>
 
     <section id="kontak" class="contact" aria-labelledby="kontak-title" data-search="Kontak" data-keywords="email LinkedIn GitHub">
       <div class="shell contact-inner">
-        <div><p class="eyebrow">Kontak profesional</p><h2 id="kontak-title">Mari terhubung<span>.</span></h2><p>Saya terbuka untuk peluang magang dan kolaborasi pengembangan web.</p></div>
+        <div><h2 id="kontak-title">Kontak</h2><p>Hubungi saya untuk magang atau proyek web.</p></div>
         <div class="contact-links">
-          <a class="button primary" id="email-link" href="mailto:akbarandika56@gmail.com">Kirim email ↗</a>
+          <a class="button primary" id="email-link" href="mailto:akbarandika56@gmail.com">Kirim email</a>
           <button class="button" data-copy-email type="button" hidden>Salin email</button>
-          <a class="button" href="https://www.linkedin.com/in/akbar-fitri-andhika-1b2353320">LinkedIn ↗</a>
-          <a class="button" href="https://github.com/akbar875">GitHub ↗</a>
+          <a class="button" href="https://www.linkedin.com/in/akbar-fitri-andhika-1b2353320">LinkedIn</a>
+          <a class="button" href="https://github.com/akbar875">GitHub</a>
           <p class="sr-only" role="status" data-copy-status></p>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="shell footer"><span>© Akbar Fitri Andhika</span><a href="#beranda">Kembali ke atas ↑</a></footer>
+  <footer class="shell footer"><span>© Akbar Fitri Andhika</span><a href="#beranda">Kembali ke atas</a></footer>
 
   <dialog class="game-dialog" aria-labelledby="player-title">
     <div class="player-header">
@@ -197,12 +375,12 @@
         <button class="button" type="button" data-direction="ArrowDown" aria-label="Bawah">↓</button>
         <button class="button" type="button" data-direction="ArrowRight" aria-label="Kanan">→</button>
       </div>
-      <a class="text-link player-original" href="#game" target="_blank" rel="noopener">Buka di tab baru ↗</a>
+      <a class="text-link player-original" href="#game" target="_blank" rel="noopener">Buka di tab baru</a>
     </div>
   </dialog>
 
   <dialog class="search-dialog" aria-labelledby="search-title">
-    <div class="search-header"><h2 id="search-title">Jelajahi portofolio</h2><form method="dialog"><button class="button" aria-label="Tutup pencarian">Tutup</button></form></div>
+    <div class="search-header"><h2 id="search-title">Cari di portofolio</h2><form method="dialog"><button class="button" aria-label="Tutup pencarian">Tutup</button></form></div>
     <label for="portfolio-search" class="sr-only">Cari proyek, keahlian, atau bagian</label>
     <input id="portfolio-search" type="search" placeholder="Cari proyek, keahlian, atau bagian…" autocomplete="off" autofocus>
     <p class="search-status" role="status"></p>

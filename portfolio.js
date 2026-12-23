@@ -9,6 +9,44 @@ const searchEntries = Array.from(document.querySelectorAll("[data-search]"), (ta
   terms: (target.dataset.search + " " + (target.dataset.keywords || "")).toLocaleLowerCase("id")
 }));
 
+const themeToggle = document.querySelector("[data-theme-toggle]");
+const systemTheme = matchMedia("(prefers-color-scheme: dark)");
+const themeColor = document.querySelector('meta[name="theme-color"]');
+let savedTheme;
+try {
+  const stored = localStorage.getItem("portfolio-theme");
+  if (stored === "dark" || stored === "light") savedTheme = stored;
+} catch {}
+
+function applyTheme() {
+  const theme = savedTheme || (systemTheme.matches ? "dark" : "light");
+  document.documentElement.dataset.theme = theme;
+  themeToggle.setAttribute("aria-pressed", String(theme === "dark"));
+  themeColor.content = getComputedStyle(document.documentElement).getPropertyValue("--paper").trim();
+}
+
+themeToggle.hidden = false;
+themeToggle.addEventListener("click", () => {
+  savedTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  try { localStorage.setItem("portfolio-theme", savedTheme); } catch {}
+  applyTheme();
+});
+systemTheme.addEventListener("change", applyTheme);
+applyTheme();
+
+document.querySelectorAll(".project-card").forEach((card) => {
+  const detail = card.querySelector(".project-title");
+  card.dataset.cardClick = "";
+  card.addEventListener("click", (event) => {
+    if (event.target.closest("a, button, summary") || window.getSelection()?.toString()) return;
+    if (event.ctrlKey || event.metaKey) {
+      window.open(detail.href, "_blank", "noopener");
+    } else {
+      location.assign(detail.href);
+    }
+  });
+});
+
 function renderSearch() {
   const terms = searchInput.value.trim().toLocaleLowerCase("id").split(/\s+/);
   const matches = searchEntries.filter((entry) => terms.every((term) => entry.terms.includes(term)));
@@ -17,11 +55,8 @@ function renderSearch() {
   for (const { target, label } of matches) {
     const row = document.createElement("li");
     const link = document.createElement("a");
-    const arrow = document.createElement("span");
-    arrow.textContent = "↘";
-    arrow.setAttribute("aria-hidden", "true");
     link.href = "#" + target.id;
-    link.append(label, arrow);
+    link.textContent = label;
     link.addEventListener("click", () => {
       searchDialog.close();
       target.tabIndex = -1;
@@ -32,7 +67,7 @@ function renderSearch() {
   }
 
   searchResults.replaceChildren(results);
-  searchStatus.textContent = matches.length ? matches.length + " hasil" : "Tidak ada hasil. Coba nama proyek atau keahlian.";
+  searchStatus.textContent = matches.length ? matches.length + " hasil" : "Tidak ada hasil.";
 }
 
 function showSearch() {
@@ -79,8 +114,7 @@ const timelineItems = Array.from(document.querySelectorAll(".timeline details"))
 
 function updateTimelineButton() {
   const fullyOpen = timelineItems.every((item) => item.open);
-  timelineToggle.firstChild.nodeValue = fullyOpen ? "Tutup semua " : "Buka semua ";
-  timelineToggle.lastElementChild.textContent = fullyOpen ? "−" : "+";
+  timelineToggle.textContent = fullyOpen ? "Tutup semua" : "Buka semua";
 }
 
 timelineToggle.hidden = false;
