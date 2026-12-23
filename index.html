@@ -97,10 +97,12 @@
           <a class="button" href="https://github.com/akbar875?tab=repositories">Repositori GitHub <span aria-hidden="true">↗</span></a>
         </div>
         <article class="featured" id="sipfas" data-search="SIPFAS" data-keywords="pelaporan fasilitas umum Depok React TypeScript NestJS PostgreSQL">
-          <div class="feature-cover" aria-hidden="true">
-            <div class="feature-art"><span class="feature-pin"></span></div>
-            <div><b>SIPFAS</b><span>Fasilitas umum · Kota Depok</span></div>
-          </div>
+          <figure class="feature-cover">
+            <a href="./sipfas.webp" aria-label="Perbesar tangkapan layar SIPFAS">
+              <img src="./sipfas.webp" alt="Halaman utama portal warga SIPFAS dengan tombol Buat laporan dan Cek laporan" width="1280" height="770" loading="lazy">
+            </a>
+            <figcaption><span>Portal warga SIPFAS</span><a href="./sipfas.webp">Lihat ukuran penuh ↗</a></figcaption>
+          </figure>
           <div class="project-info">
             <p class="eyebrow">Aplikasi layanan publik</p>
             <h3>SIPFAS</h3>
@@ -135,11 +137,11 @@
       <div class="game-grid">
         <article class="project" id="tic-tac-toe" data-search="Tic Tac Toe" data-keywords="game minimax bot">
           <div class="project-image tictactoe"><img src="./tictactoe.png" alt="Tangkapan layar permainan Tic Tac Toe" width="735" height="392" loading="lazy"></div>
-          <div class="project-info"><h3>Tic Tac Toe</h3><p>Main berdua atau hadapi bot yang menggunakan algoritma Minimax.</p><div class="project-links"><a class="text-link" href="https://tic-tac-toe-theta.vercel.app/">Mainkan ↗</a><a class="text-link" href="https://github.com/akbar875/TicTacToe">Kode sumber ↗</a></div></div>
+          <div class="project-info"><h3>Tic Tac Toe</h3><p>Main berdua atau hadapi bot yang menggunakan algoritma Minimax.</p><div class="project-links"><a class="button primary" href="https://tic-tac-toe-theta.vercel.app/" data-play-game="Tic Tac Toe" aria-haspopup="dialog">Mainkan Tic Tac Toe <span aria-hidden="true">▷</span></a><a class="text-link" href="https://github.com/akbar875/TicTacToe">Kode sumber ↗</a></div></div>
         </article>
         <article class="project" id="pac-man" data-search="Pac-Man" data-keywords="game pacman canvas javascript">
           <div class="project-image pacman" aria-hidden="true"><span>Pac-Man<span>.</span></span><span class="pacman-key">HTML5 Canvas</span></div>
-          <div class="project-info"><h3>Pac-Man</h3><p>Proyek game berbasis HTML5 Canvas dan JavaScript, dengan sistem skor, nyawa, serta kontrol tombol panah atau WASD.</p><div class="project-links"><a class="text-link" href="https://github.com/akbar875/Pacman-game">Kode sumber ↗</a></div></div>
+          <div class="project-info"><h3>Pac-Man</h3><p>Proyek game berbasis HTML5 Canvas dan JavaScript, dengan sistem skor, nyawa, serta kontrol tombol panah atau WASD.</p><div class="project-links"><a class="button primary" href="https://akbar875.github.io/Pacman-game/" data-play-game="Pac-Man" data-pacman aria-haspopup="dialog">Mainkan Pac-Man <span aria-hidden="true">▷</span></a><a class="text-link" href="https://github.com/akbar875/Pacman-game">Kode sumber ↗</a></div></div>
         </article>
       </div>
     </section>
@@ -159,6 +161,24 @@
   </main>
 
   <footer class="shell footer"><span>© Akbar Fitri Andhika</span><a href="#beranda">Kembali ke atas ↑</a></footer>
+
+  <dialog class="game-dialog" aria-labelledby="player-title">
+    <div class="player-header">
+      <h2 id="player-title">Permainan</h2>
+      <form method="dialog"><button class="button" autofocus>Tutup</button></form>
+    </div>
+    <div class="player-body"></div>
+    <div class="player-footer">
+      <p class="player-help" hidden>Gunakan tombol panah, WASD, atau kontrol arah di bawah.</p>
+      <div class="player-controls" role="group" aria-label="Kontrol arah Pac-Man" hidden>
+        <button class="button" type="button" data-direction="ArrowLeft" aria-label="Kiri">←</button>
+        <button class="button" type="button" data-direction="ArrowUp" aria-label="Atas">↑</button>
+        <button class="button" type="button" data-direction="ArrowDown" aria-label="Bawah">↓</button>
+        <button class="button" type="button" data-direction="ArrowRight" aria-label="Kanan">→</button>
+      </div>
+      <a class="text-link player-original" href="#game" target="_blank" rel="noopener">Buka di tab baru ↗</a>
+    </div>
+  </dialog>
 
   <dialog class="search-dialog" aria-labelledby="search-title">
     <div class="search-header"><h2 id="search-title">Jelajahi portofolio</h2><form method="dialog"><button class="button" aria-label="Tutup pencarian">Tutup</button></form></div>
