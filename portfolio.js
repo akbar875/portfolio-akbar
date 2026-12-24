@@ -130,16 +130,33 @@ if (navigator.clipboard?.writeText) {
 
 const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
 const navSections = navLinks.map((link) => document.getElementById(link.hash.slice(1)));
+const siteHeader = document.querySelector(".site-header");
+let navigationOffset = 0;
+
 function highlightSection() {
-  const boundary = document.querySelector(".site-header").offsetHeight + 40;
+  const boundary = navigationOffset + (window.visualViewport?.offsetTop ?? 0) + 2;
   const atBottom = Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight;
-  const current = atBottom ? navSections.length - 1 : navSections.findLastIndex(
-    (section) => section.getBoundingClientRect().top <= boundary
-  );
+  let current = navSections.findLastIndex((section) => section.getBoundingClientRect().top <= boundary);
+  if (atBottom) {
+    const destination = navLinks.findIndex((link) => link.hash === location.hash);
+    const targetTop = navSections[destination]?.getBoundingClientRect().top;
+    current = targetTop >= boundary - 2 && targetTop < window.innerHeight
+      ? destination
+      : navSections.length - 1;
+  }
   navLinks.forEach((link, index) => {
     if (current === index) link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");
   });
+}
+
+function syncNavigationOffset() {
+  const nextOffset = Math.ceil(siteHeader.getBoundingClientRect().height) + 12;
+  if (nextOffset !== navigationOffset) {
+    navigationOffset = nextOffset;
+    document.documentElement.style.setProperty("--navigation-offset", navigationOffset + "px");
+  }
+  highlightSection();
 }
 
 let scrollFrame = 0;
@@ -150,5 +167,7 @@ window.addEventListener("scroll", () => {
     scrollFrame = 0;
   });
 }, { passive: true });
-window.addEventListener("resize", highlightSection);
-highlightSection();
+window.addEventListener("hashchange", highlightSection);
+window.addEventListener("resize", syncNavigationOffset);
+if (typeof ResizeObserver === "function") new ResizeObserver(syncNavigationOffset).observe(siteHeader);
+syncNavigationOffset();
