@@ -10,3 +10,5 @@ Buka `index.html` untuk melihat situs secara lokal. Konten, tautan, dan detail p
 ## Deploy produksi
 
 Setiap push ke branch `main` memicu deploy produksi melalui proyek Vercel `portfolio-akbar-vercel`. Situs tetap tersedia di [domain produksi](https://portfolio-akbar-vercel.vercel.app/).
+
+Status build dan riwayat deploy bisa dilihat di [tab Deployments Vercel](https://vercel.com/as-projects-1039effc/portfolio-akbar-vercel/deployments).
