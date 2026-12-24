@@ -113,20 +113,29 @@ timelineItems.forEach((item) => item.addEventListener("toggle", updateTimelineBu
 
 const copyButton = document.querySelector("[data-copy-email]");
 const copyStatus = document.querySelector("[data-copy-status]");
-if (navigator.clipboard?.writeText) {
-  copyButton.hidden = false;
-  copyButton.addEventListener("click", async () => {
+const emailAddress = document.querySelector("#email-link").pathname;
+const emailFallback = document.querySelector("[data-email-fallback]");
+const emailField = document.querySelector("#contact-email-address");
+
+copyButton.hidden = false;
+copyButton.addEventListener("click", async () => {
+  if (navigator.clipboard?.writeText) {
     try {
-      const email = document.querySelector("#email-link").getAttribute("href").slice("mailto:".length);
-      await navigator.clipboard.writeText(email);
+      await navigator.clipboard.writeText(emailAddress);
+      emailFallback.hidden = true;
       copyButton.textContent = "Email tersalin";
       copyStatus.textContent = "Alamat email berhasil disalin.";
-    } catch {
-      copyButton.textContent = "Coba salin lagi";
-      copyStatus.textContent = "Alamat email belum bisa disalin. Gunakan tautan Kirim email.";
-    }
-  });
-}
+      return;
+    } catch {}
+  }
+
+  copyButton.textContent = "Salin email";
+  emailField.value = emailAddress;
+  emailFallback.hidden = false;
+  emailField.focus();
+  emailField.select();
+  copyStatus.textContent = "Alamat email siap disalin secara manual.";
+});
 
 const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
 const navSections = navLinks.map((link) => document.getElementById(link.hash.slice(1)));

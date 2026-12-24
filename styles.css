@@ -210,7 +210,10 @@ details[open] > summary .details-icon::after { display: none; }
 .contact { background: var(--wash); border-block: 1px solid var(--soft-line); }
 .contact-inner { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 22px; padding-block: clamp(32px, 6vw, 75px); }
 .contact p:not(.eyebrow) { margin-top: 12px; line-height: 1.55; color: var(--muted); }
-.contact-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.contact-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.contact-links .button { min-height: 44px; text-align: center; touch-action: manipulation; }
+.contact-email-fallback { grid-column: 1 / -1; display: grid; gap: 6px; padding-top: 6px; color: var(--muted); font-size: .9rem; }
+.contact-email-fallback input { width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); font-size: 1rem; }
 .footer { display: flex; justify-content: space-between; gap: 10px; padding: 15px 0 20px; font-size: .82rem; }
 .search-dialog {
   position: fixed;
