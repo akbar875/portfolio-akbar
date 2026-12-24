@@ -95,6 +95,7 @@ h1 { font-size: clamp(3.45rem, 8.6vw, 8rem); font-weight: 730; line-height: .9; 
 .intro { max-width: 48ch; color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.16rem); line-height: 1.62; }
 .actions, .project-links { display: flex; flex-wrap: wrap; align-items: center; gap: 9px 13px; }
 .actions { margin-top: 23px; }
+.hero .actions .button { min-height: 44px; touch-action: manipulation; }
 .portrait { border-left: 1px solid var(--soft-line); background: var(--dark-surface); color: #f4f9ee; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; position: relative; }
 .portrait img { position: absolute; width: 100%; height: calc(100% - 43px); object-fit: cover; object-position: 48% 48%; filter: saturate(.73); }
 .portrait figcaption { grid-row: 2; position: relative; display: flex; align-items: center; justify-content: space-between; gap: 6px 12px; min-height: 43px; padding: 8px 12px; font-size: .76rem; font-weight: 650; }
@@ -272,6 +273,11 @@ details[open] > summary .details-icon::after { display: none; }
   .game-dialog[data-game="pac-man"] .player-footer { align-content: center; }
 }
 
+@media (max-width: 850px), (orientation: landscape) and (max-height: 540px) {
+  .portrait { align-self: center; margin: 12px 12px 12px 0; border: 0; border-radius: 8px; overflow: hidden; grid-template-rows: auto auto; }
+  .portrait img { position: static; height: auto; object-fit: contain; }
+}
+
 @media (max-width: 850px) {
   .shell { width: calc(100% - 36px); }
   .nav-links a, .nav .brand { display: flex; align-items: center; min-height: 44px; touch-action: manipulation; }
@@ -292,8 +298,7 @@ details[open] > summary .details-icon::after { display: none; }
   .search-trigger kbd { display: none; }
   .hero { grid-template-columns: 1fr; margin-top: 12px; }
   h1 { font-size: clamp(3.3rem, 13vw, 5.6rem); }
-  .portrait { border-left: 0; border-top: 1px solid var(--line); grid-template-rows: auto auto; }
-  .portrait img { position: static; aspect-ratio: 16 / 10; height: auto; }
+  .portrait { align-self: stretch; margin: 0; border-top: 1px solid var(--line); border-radius: 0; }
   .profile, .contact-inner, .project-detail-grid { grid-template-columns: 1fr; }
   .profile { row-gap: 22px; }
   .profile-intro p + p { margin-top: 16px; }
