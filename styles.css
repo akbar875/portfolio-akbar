@@ -156,11 +156,9 @@ details[open] > summary .details-icon::after { display: none; }
 .project-image img { width: 100%; height: 100%; min-height: 0; object-fit: contain; transition: transform .3s ease; }
 .project-card:is(:hover, :focus-within) .project-image img { transform: scale(1.035); }
 .project-info { min-width: 0; padding: clamp(14px, 2.3vw, 28px); }
-.project-info h3 { margin: 7px 0 9px; }
+.project-info h3 { margin: 7px 0 9px; line-height: 1.12; overflow-wrap: anywhere; }
 .project-info p { line-height: 1.55; color: var(--muted); }
-.project-info .project-detail-link { display: inline-block; margin-top: 12px; }
-.applications .project-info h3 { line-height: 1.12; overflow-wrap: anywhere; }
-.applications .project-detail-link { display: inline-flex; align-items: center; min-height: 44px; padding-block: 6px; margin-top: 6px; touch-action: manipulation; }
+.project-info .project-detail-link { display: inline-flex; align-items: center; min-height: 44px; padding-block: 6px; margin-top: 6px; touch-action: manipulation; }
 .tags { display: flex; flex-wrap: wrap; list-style: none; gap: 5px; padding: 0; margin: 12px 0; }
 .tags li { font-size: .72rem; border: 1px solid var(--soft-line); padding: 4px 6px; }
 .project-languages { margin-top: 16px; }
