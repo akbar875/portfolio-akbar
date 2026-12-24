@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/play/pac-man/game",
+      "destination": "https://akbar875.github.io/Pacman-game/index.html"
+    },
+    {
+      "source": "/play/pac-man/:asset*",
+      "destination": "https://akbar875.github.io/Pacman-game/:asset*"
+    }
+  ]
+}
