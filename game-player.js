@@ -48,6 +48,18 @@ const embedStyles = {
       body { --board-space: 102px; }
       body:has(#game-container:not(.tersembunyi) #kontrol-bot:not(.tersembunyi)) { --board-space: 154px; }
     }
+    @media (min-width: 480px) and (max-height: 360px) {
+      body { --board-size: min(450px, calc(100vw - 176px), calc(100dvh - 16px)); }
+      #game-container:not(.tersembunyi) {
+        display: grid; max-width: 620px; margin-inline: auto;
+        grid-template-columns: minmax(0, 1fr) minmax(114px, 150px);
+        grid-template-rows: auto auto 1fr; gap: 0 10px;
+      }
+      #papan { grid-column: 1; grid-row: 1 / 4; }
+      #status-tampilan { grid-column: 2; grid-row: 1; margin-top: 0; }
+      #kontrol-bot { grid-column: 2; grid-row: 2; }
+      .kontrol { grid-column: 2; grid-row: 3; display: flex; flex-direction: column; align-self: start; }
+    }
   `
 };
 
