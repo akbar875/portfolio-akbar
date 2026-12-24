@@ -3,6 +3,7 @@ const searchInput = document.querySelector("#portfolio-search");
 const searchResults = document.querySelector(".search-results");
 const searchStatus = document.querySelector(".search-status");
 const openSearch = document.querySelector("[data-open-search]");
+const searchViewport = window.visualViewport;
 const searchEntries = Array.from(document.querySelectorAll("[data-search]"), (target) => ({
   target,
   label: target.dataset.search,
@@ -42,7 +43,14 @@ function renderSearch() {
   }
 
   searchResults.replaceChildren(results);
+  searchResults.scrollTop = 0;
   searchStatus.textContent = matches.length ? matches.length + " hasil" : "Tidak ada hasil.";
+}
+
+function fitSearchToViewport() {
+  if (!searchDialog.open || !searchViewport) return;
+  searchDialog.style.setProperty("--search-visible-top", searchViewport.offsetTop + "px");
+  searchDialog.style.setProperty("--search-visible-height", searchViewport.height + "px");
 }
 
 function showSearch() {
@@ -53,6 +61,7 @@ function showSearch() {
   searchInput.value = "";
   renderSearch();
   searchDialog.showModal();
+  fitSearchToViewport();
   searchInput.focus();
 }
 
@@ -60,6 +69,8 @@ if (typeof searchDialog.showModal === "function") {
   openSearch.hidden = false;
   openSearch.addEventListener("click", showSearch);
   searchInput.addEventListener("input", renderSearch);
+  searchViewport?.addEventListener("resize", fitSearchToViewport);
+  searchViewport?.addEventListener("scroll", fitSearchToViewport);
   document.addEventListener("keydown", (event) => {
     if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === "k") {
       event.preventDefault();
