@@ -159,6 +159,8 @@ details[open] > summary .details-icon::after { display: none; }
 .project-info h3 { margin: 7px 0 9px; }
 .project-info p { line-height: 1.55; color: var(--muted); }
 .project-info .project-detail-link { display: inline-block; margin-top: 12px; }
+.applications .project-info h3 { line-height: 1.12; overflow-wrap: anywhere; }
+.applications .project-detail-link { display: inline-flex; align-items: center; min-height: 44px; padding-block: 6px; margin-top: 6px; touch-action: manipulation; }
 .tags { display: flex; flex-wrap: wrap; list-style: none; gap: 5px; padding: 0; margin: 12px 0; }
 .tags li { font-size: .72rem; border: 1px solid var(--soft-line); padding: 4px 6px; }
 .project-languages { margin-top: 16px; }
@@ -189,8 +191,13 @@ details[open] > summary .details-icon::after { display: none; }
 .air-diagram > div { padding: 12px; border: 1px solid var(--soft-line); border-radius: 6px; background: var(--panel); text-align: center; line-height: 1.35; }
 .air-diagram > div span { display: block; font-size: .78rem; color: var(--muted); }
 .air-diagram-connector { color: var(--accent); font-size: .8rem; font-weight: 700; }
-.project-image .air-diagram { min-height: 0; padding: 2px; }
+.project-image--diagram { aspect-ratio: auto; container-type: inline-size; grid-template-columns: minmax(0, 1fr); }
+.project-image .air-diagram { min-height: 0; padding: 2px; overflow-wrap: anywhere; }
 .project-image .air-diagram > div { padding: 6px; }
+@container (max-width: 350px) {
+  .project-image--diagram .air-diagram { display: grid; justify-items: center; gap: 5px; }
+  .project-image--diagram .air-diagram > div { width: min(100%, 16rem); }
+}
 .project-detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: clamp(15px, 3vw, 36px); margin-top: clamp(25px, 5vw, 62px); }
 .project-narrative, .project-detail-aside { min-width: 0; padding: clamp(16px, 3vw, 34px); background: var(--panel); border: 1px solid var(--soft-line); border-radius: 8px; }
 .project-narrative { color: var(--muted); line-height: 1.65; }
@@ -276,6 +283,7 @@ details[open] > summary .details-icon::after { display: none; }
 @media (max-width: 850px), (orientation: landscape) and (max-height: 540px) {
   .portrait { align-self: center; margin: 12px 12px 12px 0; border: 0; border-radius: 8px; overflow: hidden; grid-template-rows: auto auto; }
   .portrait img { position: static; height: auto; object-fit: contain; }
+  .project-image--portrait { aspect-ratio: 4 / 3; }
 }
 
 @media (max-width: 850px) {
