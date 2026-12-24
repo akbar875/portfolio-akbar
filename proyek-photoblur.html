@@ -8,7 +8,7 @@
   <title>PhotoBlur | Proyek Akbar Fitri Andhika</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <script src="./theme.js?v=repository"></script>
-  <link rel="stylesheet" href="./styles.css?v=repository">
+  <link rel="stylesheet" href="./styles.css?v=detail-layout">
 </head>
 <body>
   <a class="skip" href="#main">Lewati ke konten</a>
@@ -33,8 +33,11 @@
     <div class="project-detail-grid">
       <section class="project-narrative" aria-labelledby="about-project">
         <h2 id="about-project">Tentang proyek</h2>
-        <p>Frontend membuka kamera dan mengirim frame ke layanan Flask untuk mendeteksi pose tangan. Editor memakai Canvas untuk mengatur tata letak dan memberi efek pada foto.</p>
-        <p>Demo Railway lama sudah tidak aktif. Panduan instalasi tersedia di repositori.</p>
+        <p>PhotoBlur adalah photobooth yang berjalan di browser. Setelah pengguna mengizinkan akses kamera, pose peace bisa memicu pengambilan dua atau empat foto tanpa perlu menyentuh tombol rana.</p>
+        <h3>Dari kamera ke lembar foto</h3>
+        <p>Frontend mengirim frame kamera ke layanan Flask yang memakai MediaPipe dan OpenCV untuk mendeteksi pose tangan. Sesudah pengambilan selesai, editor berbasis Canvas menggabungkan foto dalam satu tata letak. Pengguna bisa memilih bingkai, menambah stiker dan teks, memberi efek, lalu mengunduh hasilnya sebagai PNG.</p>
+        <h3>Coba di komputer sendiri</h3>
+        <p>Panduan di repositori menjelaskan cara memasang dependensi Python dan menjalankan layanan deteksi tangan untuk mencoba photobooth secara lokal.</p>
       </section>
       <aside class="project-detail-aside" aria-labelledby="technical-title">
         <h2 id="technical-title">Teknologi</h2>

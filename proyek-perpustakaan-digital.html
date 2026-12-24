@@ -8,7 +8,7 @@
   <title>Sistem Informasi Perpustakaan Digital | Proyek Akbar Fitri Andhika</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <script src="./theme.js?v=repository"></script>
-  <link rel="stylesheet" href="./styles.css?v=repository">
+  <link rel="stylesheet" href="./styles.css?v=detail-layout">
 </head>
 <body>
   <a class="skip" href="#main">Lewati ke konten</a>
@@ -34,7 +34,11 @@
     <div class="project-detail-grid">
       <section class="project-narrative" aria-labelledby="about-project">
         <h2 id="about-project">Tentang proyek</h2>
-        <p>Saya mengintegrasikan layanan lewat API Gateway dan memakai Docker Compose untuk menjalankan layanan dan basis data. Autentikasi menggunakan JWT dan GitHub OAuth.</p>
+        <p>Sistem ini memisahkan fungsi perpustakaan, autentikasi, dan keanggotaan menjadi beberapa layanan. API Gateway menjadi alamat masuk bagi aplikasi dan meneruskan permintaan ke layanan yang menangani fungsi tersebut.</p>
+        <h3>Integrasi dan autentikasi</h3>
+        <p>Saya menghubungkan layanan melalui gateway. Sistem memakai GitHub OAuth untuk login dan JWT untuk autentikasi permintaan. Layanan dibuat dengan Node.js, Express, dan Laravel, dengan MySQL untuk penyimpanan data.</p>
+        <h3>Menjalankan proyek</h3>
+        <p>Docker Compose menjalankan layanan dan basis data bersama-sama. Perekaman demo di bagian tautan memperlihatkan sistem yang sudah terhubung.</p>
       </section>
       <aside class="project-detail-aside" aria-labelledby="technical-title">
         <h2 id="technical-title">Teknologi</h2>

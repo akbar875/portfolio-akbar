@@ -8,7 +8,7 @@
   <title>Tic Tac Toe | Proyek Akbar Fitri Andhika</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <script src="./theme.js?v=repository"></script>
-  <link rel="stylesheet" href="./styles.css?v=repository">
+  <link rel="stylesheet" href="./styles.css?v=detail-layout">
   <script src="./game-player.js?v=repository" defer></script>
 </head>
 <body>
@@ -34,7 +34,11 @@
     <div class="project-detail-grid">
       <section class="project-narrative" aria-labelledby="about-project">
         <h2 id="about-project">Tentang proyek</h2>
-        <p>Pilih mode dua pemain atau bot dari menu awal. Permainan menangani pergantian giliran, pemenang, dan pengulangan ronde.</p>
+        <p>Tic Tac Toe punya dua mode: bermain bergantian di perangkat yang sama atau melawan bot. Setiap pemain menaruh simbol di kotak kosong dan mencoba membuat tiga simbol segaris.</p>
+        <h3>Giliran dan hasil ronde</h3>
+        <p>Permainan menunjukkan giliran yang aktif, memeriksa baris, kolom, dan diagonal, lalu menampilkan pemenang atau hasil seri. Tombol reset mengosongkan papan untuk ronde berikutnya.</p>
+        <h3>Cara bot memilih langkah</h3>
+        <p>Bot menggunakan Minimax untuk menilai kemungkinan langkah hingga akhir ronde. Langkah yang membuka peluang menang mendapat nilai lebih tinggi daripada langkah yang membuat bot kalah.</p>
       </section>
       <aside class="project-detail-aside" aria-labelledby="technical-title">
         <h2 id="technical-title">Teknologi</h2>

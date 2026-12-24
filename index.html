@@ -8,7 +8,7 @@
   <title>Akbar Fitri Andhika | Web Developer</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <script src="./theme.js?v=repository"></script>
-  <link rel="stylesheet" href="./styles.css?v=repository">
+  <link rel="stylesheet" href="./styles.css?v=detail-layout">
   <script src="./portfolio.js?v=repository" defer></script>
 </head>
 <body>
@@ -48,21 +48,22 @@
     </section>
 
     <section id="tentang" class="shell section profile" aria-labelledby="tentang-title" data-search="Profil Akbar">
+      <h2 id="tentang-title">Tentang saya</h2>
       <div class="profile-intro">
-        
-        <h2 id="tentang-title">Tentang saya</h2>
-        <p class="lead">Saya mengerjakan antarmuka web dan integrasi REST API. Di beberapa proyek tim, saya juga mengembangkan layanan dengan arsitektur microservices.</p>
+        <p>Saya mahasiswa Informatika di UPN Veteran Jakarta. Saya mengerjakan aplikasi web dari antarmuka sampai integrasi API. Saat magang di Diskominfo Kota Depok, saya ikut mengembangkan SIPFAS untuk warga yang ingin melaporkan kerusakan fasilitas umum.</p>
+        <p>Di kampus, saya membuat SimpanDulu bersama tim KSM Multimedia. Di proyek Smart Air Quality Monitoring, bagian saya adalah mengolah data sensor menjadi indeks kualitas udara dan mengirim pembaruannya ke layanan lain.</p>
+        <p>Saya juga bergabung dengan tim riset KSM Robotika untuk merancang prototipe dan menguji perangkat keras serta perangkat lunak robot.</p>
         <a class="button" href="https://www.linkedin.com/in/akbar-fitri-andhika-1b2353320">Profil LinkedIn</a>
       </div>
       <div class="profile-facts">
-        <div class="education" id="pendidikan" data-search="Pendidikan" data-keywords="UPN universitas S1 IPK">
-          <p class="eyebrow">Pendidikan</p>
-          <h3>S1 Informatika</h3>
+        <div id="pendidikan" data-search="Pendidikan" data-keywords="UPN universitas S1 IPK">
+          <h3>Pendidikan</h3>
+          <p><strong>S1 Informatika</strong></p>
           <p>Universitas Pembangunan Nasional “Veteran” Jakarta</p>
           <p>Sejak Agustus 2024. IPK 3,92/4,00</p>
         </div>
-        <div class="capabilities" id="keahlian" data-search="Keahlian teknis" data-keywords="React Node Express Laravel Docker Figma">
-          <p class="eyebrow">Keahlian</p>
+        <div id="keahlian" data-search="Keahlian teknis" data-keywords="React Node Express Laravel Docker Figma">
+          <h3>Keahlian</h3>
           <dl class="skills">
             <div><dt>Frontend</dt><dd>HTML, CSS, JavaScript, React</dd></div>
             <div><dt>Backend</dt><dd>Node.js, Express, PHP, Laravel, MySQL</dd></div>
@@ -86,7 +87,6 @@
           <details open>
             <summary><span class="experience-date">Feb 2026 - Saat ini · 11 bln</span><h3 class="experience-heading"><span class="experience-role">Staff Tim Riset</span><span class="experience-org">KSM Robotika</span></h3><span class="details-icon" aria-hidden="true"></span></summary>
             <div class="experience-body">
-                <p class="experience-location">Gabungan</p>
                 <p>Berperan sebagai Staf Tim Riset KSM Robotika UPN Veteran Jakarta dengan fokus pada penelitian dan pengembangan teknologi robotika serta Internet of Things (IoT).</p>
                 <ul>
                   <li>Melakukan riset mengenai teknologi robotika, mikrokontroler, sensor, dan aktuator.</li>
@@ -97,13 +97,12 @@
                 </ul>
               </div>
           </details>
-          <a class="button experience-detail" href="https://github.com/akbar875/portfolio-details/blob/main/staf-riset-robotika.md" aria-label="Detail Staff Tim Riset, KSM Robotika">Detail</a>
+          <a class="button experience-detail" href="./pengalaman-staf-riset-robotika.html" aria-label="Detail Staff Tim Riset, KSM Robotika">Detail</a>
         </div>
         <div class="experience-entry">
           <details>
             <summary><span class="experience-date">Feb 2026 - Saat ini · 11 bln</span><h3 class="experience-heading"><span class="experience-role">Anggota</span><span class="experience-org">KSM Multimedia UPNVJ</span></h3><span class="details-icon" aria-hidden="true"></span></summary>
             <div class="experience-body">
-                <p class="experience-location">Jarak jauh</p>
                 <p>Aktif sebagai anggota KSM Multimedia UPN Veteran Jakarta dengan fokus pada pembelajaran dan pengembangan website.</p>
                 <ul>
                   <li>Mengikuti kelas Web Development untuk meningkatkan keterampilan pemrograman dan pengembangan antarmuka website.</li>
@@ -115,7 +114,7 @@
                 <p>Project: <a class="text-link" href="https://front-end-eta-jade.vercel.app/">https://front-end-eta-jade.vercel.app/</a></p>
               </div>
           </details>
-          <a class="button experience-detail" href="https://github.com/akbar875/portfolio-details/blob/main/ksm-multimedia.md" aria-label="Detail Anggota, KSM Multimedia UPNVJ">Detail</a>
+          <a class="button experience-detail" href="./pengalaman-ksm-multimedia.html" aria-label="Detail Anggota, KSM Multimedia UPNVJ">Detail</a>
         </div>
         <div class="experience-entry">
           <details>
@@ -132,7 +131,7 @@
                 </ul>
               </div>
           </details>
-          <a class="button experience-detail" href="https://github.com/akbar875/portfolio-details/blob/main/ketua-ekonomi-kreatif.md" aria-label="Detail Kepala Departemen Ekonomi Kreatif, Himpunan Mahasiswa Informatika (HMIF) UPNVJ">Detail</a>
+          <a class="button experience-detail" href="./pengalaman-ketua-ekonomi-kreatif.html" aria-label="Detail Kepala Departemen Ekonomi Kreatif, Himpunan Mahasiswa Informatika (HMIF) UPNVJ">Detail</a>
         </div>
         <div class="experience-entry">
           <details>
@@ -149,7 +148,7 @@
                 </ul>
               </div>
           </details>
-          <a class="button experience-detail" href="https://github.com/akbar875/portfolio-details/blob/main/staf-ekonomi-kreatif.md" aria-label="Detail Staff Ekonomi Kreatif, Himpunan Mahasiswa Informatika (HMIF) UPNVJ">Detail</a>
+          <a class="button experience-detail" href="./pengalaman-staf-ekonomi-kreatif.html" aria-label="Detail Staff Ekonomi Kreatif, Himpunan Mahasiswa Informatika (HMIF) UPNVJ">Detail</a>
         </div>
         <div class="experience-entry">
           <details>
@@ -167,7 +166,7 @@
                 </ul>
               </div>
           </details>
-          <a class="button experience-detail" href="https://github.com/akbar875/portfolio-details/blob/main/diskominfo-depok.md" aria-label="Detail Pengembang Web, Dinas Komunikasi dan Informatika Kota Depok · Magang">Detail</a>
+          <a class="button experience-detail" href="./pengalaman-diskominfo-depok.html" aria-label="Detail Pengembang Web, Dinas Komunikasi dan Informatika Kota Depok · Magang">Detail</a>
         </div>
         <div class="experience-entry">
           <details>
@@ -183,7 +182,7 @@
                 </ul>
               </div>
           </details>
-          <a class="button experience-detail" href="https://github.com/akbar875/portfolio-details/blob/main/anggota-robotika.md" aria-label="Detail Anggota, KSM Robotika">Detail</a>
+          <a class="button experience-detail" href="./pengalaman-anggota-robotika.html" aria-label="Detail Anggota, KSM Robotika">Detail</a>
         </div>
       </div>
     </section>
