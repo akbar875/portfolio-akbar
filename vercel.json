@@ -9,6 +9,18 @@
     {
       "source": "/play/pac-man/:asset*",
       "destination": "https://akbar875.github.io/Pacman-game/:asset*"
+    },
+    {
+      "source": "/play/tic-tac-toe/game",
+      "destination": "https://tic-tac-toe-theta.vercel.app/"
+    },
+    {
+      "source": "/play/tic-tac-toe/style.css",
+      "destination": "https://tic-tac-toe-theta.vercel.app/style.css"
+    },
+    {
+      "source": "/play/tic-tac-toe/tictactoe.js",
+      "destination": "https://tic-tac-toe-theta.vercel.app/tictactoe.js"
     }
   ]
 }

@@ -221,15 +221,28 @@ details[open] > summary .details-icon::after { display: none; }
 .search-results { list-style: none; padding: 0; }
 .search-results a { display: flex; justify-content: space-between; padding: 8px; border-top: 1px solid var(--soft-line); font-size: .88rem; }
 .search-results a:hover, .search-results a:focus-visible { background: var(--wash); }
-.game-dialog { width: min(760px, calc(100% - 18px)); max-height: calc(100dvh - 18px); border: 1px solid var(--ink); padding: 0; background: var(--panel); color: var(--ink); }
+.game-dialog { width: min(760px, calc(100% - 18px)); max-width: none; height: min(720px, calc(100dvh - 18px)); max-height: none; border: 1px solid var(--ink); padding: 0; background: var(--panel); color: var(--ink); }
+.game-dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
 .game-dialog::backdrop { background: #201a16c7; }
 .player-header, .player-footer { padding: 8px 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; }
 .player-header h2 { font-size: clamp(1.6rem, 5vw, 2.6rem); }
-.player-body { background: #292725; }
-.player-body iframe { width: 100%; height: clamp(255px, 65dvh, 585px); display: block; border: 0; }
+.player-body { min-width: 0; min-height: 0; background: var(--panel); }
+.game-dialog[data-game="pac-man"] .player-body { background: #3c393c; }
+.player-body iframe { width: 100%; height: 100%; display: block; border: 0; }
 .player-help { flex-basis: 100%; color: var(--muted); font-size: .8rem; line-height: 1.4; }
-.player-controls { display: flex; gap: 4px; }
-.player-controls .button { min-width: 43px; touch-action: manipulation; }
+.player-controls { display: grid; grid-template-columns: repeat(4, minmax(44px, 1fr)); gap: 6px; }
+.player-controls .button { min-width: 44px; min-height: 44px; padding-inline: 6px; font-size: 1.15rem; touch-action: manipulation; }
+.player-controls .button:active { background: var(--wash); }
+
+@media (max-width: 460px) {
+  .player-header, .player-footer { padding: 6px 10px; }
+  .player-controls { width: 100%; }
+}
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 540px) {
+  .game-dialog[data-game="pac-man"][open] { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 214px; }
+  .game-dialog[data-game="pac-man"] .player-header { grid-column: 1 / -1; }
+  .game-dialog[data-game="pac-man"] .player-footer { align-content: center; }
+}
 
 @media (max-width: 850px) {
   .shell { width: calc(100% - 36px); }
