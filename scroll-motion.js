@@ -29,7 +29,7 @@ if (motionHeader) {
 
 if (typeof IntersectionObserver === "function" && Element.prototype.animate) {
   const targets = document.querySelectorAll(
-    ".section-heading h2, .profile > h2, .profile-intro, .profile-facts, .experience-entry, " +
+    ".section-heading h2, .profile-intro, .profile-story, .skill-group, .experience-entry, " +
     ".project-card, .contact-inner > *, .project-detail-grid > *, .experience-narrative"
   );
   const animations = new WeakMap();

@@ -92,8 +92,10 @@ kbd { font: .7rem system-ui, sans-serif; color: var(--muted); padding: 2px 4px; 
 .hero { display: grid; grid-template-columns: 1.25fr .75fr; margin-top: 28px; border: 1px solid var(--soft-line); border-radius: 10px; overflow: hidden; background: var(--panel); }
 .hero > * { min-width: 0; }
 .hero-copy { padding: clamp(30px, 5.2vw, 80px) clamp(22px, 4.4vw, 64px); }
-.hero-copy .eyebrow { color: var(--accent); }
-h1 { font-size: clamp(3.45rem, 8.6vw, 8rem); font-weight: 730; line-height: .9; margin: 24px 0; letter-spacing: -.082em; }
+.hero-identity { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.hero-identity strong { color: var(--ink); font-size: 1.05rem; }
+h1 { font-weight: 730; }
+.hero h1 { max-width: 18ch; font-size: clamp(2.6rem, 5.25vw, 5.1rem); line-height: 1.04; margin: 20px 0; letter-spacing: -.065em; text-wrap: balance; }
 .intro { max-width: 48ch; color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.16rem); line-height: 1.62; }
 .actions, .project-links { display: flex; flex-wrap: wrap; align-items: center; gap: 9px 13px; }
 .actions { margin-top: 23px; }
@@ -106,20 +108,25 @@ h1 { font-size: clamp(3.45rem, 8.6vw, 8rem); font-weight: 730; line-height: .9; 
 .section { padding-block: clamp(52px, 7vw, 96px); }
 .section-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 20px; padding-bottom: 12px; border-bottom: 1px solid var(--soft-line); margin-bottom: clamp(20px, 4vw, 40px); }
 .section-heading .eyebrow, .contact .eyebrow { margin-bottom: 8px; }
-.profile { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(18px, 3vw, 34px) clamp(28px, 6vw, 82px); }
-.profile > h2 { grid-column: 1 / -1; }
-.profile-intro { max-width: 60ch; }
-.profile-intro p { color: var(--muted); font-size: clamp(1rem, 1.3vw, 1.08rem); line-height: 1.65; }
-.profile-intro p + p { margin-top: 12px; }
-.profile-intro .button { margin-top: 17px; }
-.profile-facts { border-inline-start: 1px solid var(--soft-line); padding-inline-start: clamp(18px, 3vw, 34px); }
-.profile-facts > div + div { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--soft-line); }
-.profile-facts h3 { font-size: 1.13rem; margin-bottom: 6px; }
-.profile-facts p, .skills div { color: var(--muted); font-size: .9rem; line-height: 1.5; }
-.profile-facts strong { color: var(--ink); }
-.skills div { display: grid; grid-template-columns: minmax(90px, .65fr) minmax(0, 1.35fr); gap: 10px; padding: 4px 0; }
-.skills dt { font-weight: 700; }
-.skills dd { margin: 0; color: var(--muted); }
+.profile { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(24px, 4vw, 48px); }
+.profile-intro h2 { font-size: clamp(2.45rem, 5.65vw, 5rem); }
+.profile-lead { max-width: 35ch; margin-block: 18px; font-size: clamp(1.18rem, 2vw, 1.55rem); line-height: 1.48; }
+.profile-intro .project-links .button { min-height: 44px; }
+.profile-story { min-width: 0; border-inline-start: 1px solid var(--soft-line); padding-inline-start: clamp(22px, 4vw, 48px); }
+.profile-story p { color: var(--muted); font-size: clamp(1rem, 1.3vw, 1.1rem); line-height: 1.65; }
+.profile-story > p + p { margin-top: 12px; }
+.profile-story a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.profile-education { margin-top: 18px; padding-top: 13px; border-top: 1px solid var(--soft-line); }
+.profile-education h3 { font-size: 1.1rem; margin-bottom: 5px; }
+.profile-education p { font-size: .92rem; }
+.profile-stack { grid-column: 1 / -1; }
+.profile-stack h3 { font-size: clamp(1.25rem, 2.6vw, 2rem); margin-bottom: 14px; }
+.skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; border: 1px solid var(--soft-line); background: var(--soft-line); }
+.skill-group { background: var(--panel); padding: clamp(15px, 2.4vw, 26px); min-width: 0; }
+.skill-group h4 { font-size: 1rem; margin: 0 0 7px; }
+.skill-group p { color: var(--muted); font-size: .92rem; line-height: 1.5; }
+.skill-group .tags { margin: 12px 0 0; }
+.skill-group .tags li { font-family: ui-monospace, monospace; font-size: .78rem; padding: 5px 8px; }
 .experience { border-top: 1px solid var(--soft-line); }
 .timeline { border: 1px solid var(--soft-line); border-radius: 8px; }
 .experience-entry { --row-padding: clamp(14px, 2.2vw, 24px); position: relative; }
@@ -293,15 +300,11 @@ details[open] > summary .details-icon::after { display: none; }
   .theme-toggle { min-width: 44px; }
   .search-trigger kbd { display: none; }
   .hero { grid-template-columns: 1fr; margin-top: 12px; }
-  h1 { font-size: clamp(3.3rem, 13vw, 5.6rem); }
+  .hero h1 { font-size: clamp(2.05rem, 8vw, 3.6rem); }
   .portrait { align-self: stretch; margin: 0; border-top: 1px solid var(--line); border-radius: 0; }
   .profile, .contact-inner, .project-detail-grid { grid-template-columns: 1fr; }
   .profile { row-gap: 22px; }
-  .profile-intro p + p { margin-top: 16px; }
-  .profile-facts { border-inline-start: 0; border-top: 1px solid var(--soft-line); padding: 22px 0 0; }
-  .profile-facts > div + div { margin-top: 20px; padding-top: 18px; }
-  .profile-facts p, .skills div { font-size: .95rem; }
-  .skills div { padding-block: 6px; }
+  .profile-story { border-inline-start: 0; border-top: 1px solid var(--soft-line); padding: 18px 0 0; }
   .detail-nav { grid-template-columns: auto 1fr; }
   .detail-nav .nav-tools { justify-content: end; }
   .detail-nav .button { min-height: 44px; }
@@ -334,10 +337,10 @@ details[open] > summary .details-icon::after { display: none; }
   .project-links .button { min-height: 44px; }
 }
 @media (orientation: landscape) and (max-width: 640px) and (max-height: 400px) {
-  .hero h1 { font-size: clamp(3.25rem, 11vw, 4rem); }
+  .hero h1 { font-size: clamp(2rem, 6vw, 3.25rem); }
 }
 @media (max-width: 460px) {
-  .project-grid, .game-grid { grid-template-columns: 1fr; }
+  .project-grid, .game-grid, .skills { grid-template-columns: 1fr; }
 }
 @media (min-width: 1100px) {
   .applications > .shell { display: grid; grid-template-columns: minmax(240px, .5fr) minmax(0, 1.5fr); gap: clamp(24px, 4vw, 58px); align-items: start; }
