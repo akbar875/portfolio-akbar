@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Sistem tim untuk mencatat data sensor dan menghitung indeks kualitas udara (AQI) di beberapa zona kota.">
+  <meta name="description" content="Proyek ujian semester 4 untuk mencatat data sensor dan menghitung indeks kualitas udara (AQI) di beberapa zona kota.">
   <meta name="theme-color" content="#ece9e4">
   <title>Smart Air Quality Monitoring | Proyek Akbar Fitri Andhika</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <script src="./theme.js?v=repository"></script>
-  <link rel="stylesheet" href="./styles.css?v=scroll-scenes">
+  <link rel="stylesheet" href="./styles.css?v=github-previews">
   <script src="./scroll-motion.js?v=scroll-scenes" defer></script>
 </head>
 <body>
@@ -26,18 +26,18 @@
     <header class="project-intro">
       <p class="eyebrow">Proyek tim, Juni 2026</p>
       <h1>Smart Air Quality Monitoring</h1>
-      <p>Sistem tim untuk mencatat data sensor dan menghitung indeks kualitas udara (AQI) di beberapa zona kota.</p>
+      <p>Proyek ujian semester 4 untuk mencatat data sensor dan menghitung indeks kualitas udara (AQI) di beberapa zona kota.</p>
     </header>
     <figure class="project-hero-media">
-      <div class="air-diagram" role="img" aria-label="Data sensor masuk ke Air Quality Service. Hasil AQI disimpan di MySQL dan dipublikasikan lewat RabbitMQ."><div><strong>Sensor IoT</strong><span>Pembacaan udara</span></div><span class="air-diagram-connector">REST API</span><div><strong>Air Quality Service</strong><span>Perhitungan AQI</span></div><span class="air-diagram-connector">Data dan event</span><div><strong>MySQL dan RabbitMQ</strong><span>Penyimpanan data dan distribusi event</span></div></div>
-      <figcaption>Diagram arsitektur berdasarkan deskripsi proyek.</figcaption>
+      <img src="./github-air-quality.png" alt="Tangkapan layar repositori GitHub Smart Air Quality Monitoring" width="1120" height="630" fetchpriority="high">
+      <figcaption>Repositori Smart Air Quality Monitoring di GitHub.</figcaption>
     </figure>
     <div class="project-detail-grid">
       <section class="project-narrative" aria-labelledby="about-project">
         <h2 id="about-project">Tentang proyek</h2>
         <p>Proyek tim ini mengolah data sensor dari beberapa zona kota menjadi indeks kualitas udara (AQI). Saya mengerjakan Air Quality Service, layanan PHP yang menerima dan memproses pembacaan sensor.</p>
         <h3>Alur pembacaan sensor</h3>
-        <p>Layanan menyimpan pembacaan ke MySQL, menghitung AQI, lalu menerbitkan pembaruan melalui RabbitMQ agar layanan lain dapat menggunakannya. Diagram di atas menunjukkan urutan dari data masuk sampai pembaruan tersedia untuk sistem lain.</p>
+        <p>Layanan menyimpan pembacaan ke MySQL, menghitung AQI, lalu menerbitkan pembaruan melalui RabbitMQ agar layanan lain dapat menggunakannya.</p>
         <h3>Pembagian pekerjaan tim</h3>
         <p>Saya juga menyiapkan manifest Kubernetes untuk deployment. Environment Service, gateway, dan layanan analitik dikerjakan oleh anggota tim lain. Tautan GitHub mengarah ke repositori gabungan tim.</p>
       </section>

@@ -186,18 +186,6 @@ details[open] > summary .details-icon::after { display: none; }
 .project-hero-contained { padding: clamp(12px, 3vw, 32px); }
 .project-hero-contained img { width: auto; max-width: 100%; margin-inline: auto; }
 .project-hero-media figcaption { padding: 8px 14px; color: var(--muted); font-size: .86rem; text-align: center; }
-.air-diagram { width: 100%; min-height: 190px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; padding: 16px; }
-.project-hero-media > .air-diagram { min-height: clamp(220px, 42vw, 430px); gap: clamp(8px, 2vw, 24px); }
-.air-diagram > div { padding: 12px; border: 1px solid var(--soft-line); border-radius: 6px; background: var(--panel); text-align: center; line-height: 1.35; }
-.air-diagram > div span { display: block; font-size: .78rem; color: var(--muted); }
-.air-diagram-connector { color: var(--accent); font-size: .8rem; font-weight: 700; }
-.project-image--diagram { aspect-ratio: auto; container-type: inline-size; grid-template-columns: minmax(0, 1fr); }
-.project-image .air-diagram { min-height: 0; padding: 2px; overflow-wrap: anywhere; }
-.project-image .air-diagram > div { padding: 6px; }
-@container (max-width: 350px) {
-  .project-image--diagram .air-diagram { display: grid; justify-items: center; gap: 5px; }
-  .project-image--diagram .air-diagram > div { width: min(100%, 16rem); }
-}
 .project-detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: clamp(15px, 3vw, 36px); margin-top: clamp(25px, 5vw, 62px); }
 .project-narrative, .project-detail-aside { min-width: 0; padding: clamp(16px, 3vw, 34px); background: var(--panel); border: 1px solid var(--soft-line); border-radius: 8px; }
 .project-narrative { color: var(--muted); line-height: 1.65; }
