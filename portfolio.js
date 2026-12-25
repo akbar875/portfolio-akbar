@@ -180,3 +180,21 @@ window.addEventListener("hashchange", highlightSection);
 window.addEventListener("resize", syncNavigationOffset);
 if (typeof ResizeObserver === "function") new ResizeObserver(syncNavigationOffset).observe(siteHeader);
 syncNavigationOffset();
+
+if (!CSS.supports("animation-timeline: view()") && typeof IntersectionObserver === "function" && Element.prototype.animate) {
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    for (const { isIntersecting, target } of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      if (reducedMotion.matches || target.contains(document.activeElement)) continue;
+      target.animate(
+        [{ opacity: .84, translate: "0 10px" }, { opacity: 1, translate: "0 0" }],
+        { duration: 330, easing: "ease-out" }
+      );
+    }
+  }, { threshold: .12 });
+
+  document.querySelectorAll(".section-heading, .profile-intro, .profile-facts, .experience-entry, .project-card, .contact-inner > *")
+    .forEach((target) => revealObserver.observe(target));
+}
